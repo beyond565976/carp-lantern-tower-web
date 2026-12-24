@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#11234b">
+<title>千灯飞檐阁</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#102351;color:#fff0cc;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;user-select:none;-webkit-user-select:none}
+#splash{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#22477b,#091337 80%);letter-spacing:.24em}
+#splash b{font-size:clamp(24px,4vw,42px);font-weight:600;margin:28px 0 14px}
+#splash span{color:#bdd9fe;font-size:14px}
+#splash i{width:72px;height:53px;border:2px solid #ffc477;border-radius:50%;background:repeating-radial-gradient(ellipse 18px 46px,#ffb24655 0 1px,transparent 2px 8px),radial-gradient(#ff924a,#df1b32 80%);box-shadow:0 0 38px #ff734980;animation:swim 2.3s infinite ease-in-out}
+#splash i:after{content:"";position:absolute;right:90%;top:3px;border:22px solid #ee4845;border-right:0;border-top-color:transparent;border-bottom-color:transparent}
+@keyframes swim{0%,100%{transform:rotate(-6deg) translateY(4px)}50%{transform:translateY(-6px)}}
+</style>
+  <script type="module" crossorigin src="/carp-lantern-tower-web/assets/index-B4QW-7M6.js"></script>
+  <link rel="stylesheet" crossorigin href="/carp-lantern-tower-web/assets/index-BA4bW9FQ.css">
+</head>
+<body>
+<div id="splash" role="status"><i></i><b>千灯飞檐阁</b><span data-loading-text>鱼灯正过桥</span></div>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+<header>
+  <h1>千灯飞檐阁<em>游<br>灯</em></h1>
+  <nav>
+    <button id="look"><svg viewBox="0 0 24 24"><path d="M2 12Q10 2 18 11L22 8V16L18 13Q10 22 2 12ZM8 7Q9 12 8 17M6 11v1"/></svg>近看鱼灯</button>
+    <button id="reset" aria-label="重置" title="重置"><svg viewBox="0 0 24 24"><path d="M3.5 11a8.6 8.6 0 1 1 2 7M3 4v7h7"/></svg></button>
+  </nav>
+</header>
+<footer>
+  <div id="hint" aria-live="polite"></div>
+  <div class="tray">
+    <div role="group" aria-label="转桥">
+      <span><svg viewBox="0 0 24 24"><path d="M2 16Q12 5 22 16M2 12Q12 1 22 12M4 10v9M20 10v9M8 8v4M16 8v4M12 6v5"/></svg>转桥</span>
+      <button data-bridge="0" id="main">栈道</button><button data-bridge="1" id="grove">竹林</button>
+    </div>
+    <div role="group" aria-label="挂母灯">
+      <span><svg viewBox="0 0 24 24"><path d="M9 3h6M9 17h6M12 18v4M10 19v2M14 19v2"/><ellipse cx="12" cy="10" rx="8" ry="6"/><ellipse cx="12" cy="10" rx="3" ry="6"/></svg>母灯</span>
+      <button data-lamp="1" id="stage">戏台</button><button data-lamp="0" id="water">水榭</button>
+    </div>
+  </div>
+  <div class="keys">拖动画面环看　·　滚轮或双指缩放</div>
+</footer>
+</body>
+</html>
